@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion / Inscription</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- Panneau gauche -->
+    <div class="panel-l">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <span class="brand-name">Ali HAMAIDI</span>
+      </div>
+      <div class="panel-l__content">
+        
+        <h2 id="side-title">Bienvenue<br>de retour 👋</h2>
+        <p id="side-desc">Connectez-vous pour accéder à votre espace personnel et retrouver tous vos services.</p>
+        <button class="btn-toggle" id="toggle-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          S'inscrire
+        </button>
+      </div>
+      
+    </div>
+
+    <!-- Panneau droit -->
+    <div class="panel-r">
+      <div class="forms-wrap">
+        <div class="slider" id="slider">
+
+          <!-- Formulaire Connexion -->
+          <div class="form-panel">
+            <p class="form-title">Connexion</p>
+            <p class="form-sub">Content de vous revoir</p>
+            <form class="form" id="form-login" novalidate>
+              <div class="field">
+                <label for="email-login">E-mail</label>
+                <input type="email" id="email-login" name="email" placeholder="vous@exemple.com" autocomplete="email">
+                <span class="field__err" id="err-email-login"></span>
+              </div>
+              <div class="field">
+                <label for="mdp-login">Mot de passe</label>
+                <div class="input-wrap">
+                  <input type="password" id="mdp-login" name="password" placeholder="••••••••" autocomplete="current-password">
+                  <button type="button" class="eye-btn" data-target="mdp-login" aria-label="Afficher le mot de passe">
+                    <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field__err" id="err-mdp-login"></span>
+              </div>
+              <button class="btn-submit" type="submit">Se connecter</button>
+            </form>
+          </div>
+
+          <!-- Formulaire Inscription -->
+          <div class="form-panel">
+            <p class="form-title">Créer un compte</p>
+            <p class="form-sub">Gratuit et rapide ✨</p>
+            <form class="form" id="form-register" novalidate>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="prenom">Prénom</label>
+                  <input type="text" id="prenom" name="prenom" placeholder="Jean" autocomplete="given-name">
+                  <span class="field__err" id="err-prenom"></span>
+                </div>
+                <div class="field">
+                  <label for="nom">Nom</label>
+                  <input type="text" id="nom" name="nom" placeholder="Dupont" autocomplete="family-name">
+                  <span class="field__err" id="err-nom"></span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="email-register">E-mail</label>
+                <input type="email" id="email-register" name="email" placeholder="vous@exemple.com" autocomplete="email">
+                <span class="field__err" id="err-email-register"></span>
+              </div>
+              <div class="field">
+                <label for="mdp-register">Mot de passe</label>
+                <div class="input-wrap">
+                  <input type="password" id="mdp-register" name="password" placeholder="Minimum 8 caractères" autocomplete="new-password">
+                  <button type="button" class="eye-btn" data-target="mdp-register" aria-label="Afficher le mot de passe">
+                    <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <div class="strength"><div class="strength__fill" id="strength-fill"></div></div>
+                <span class="field__err" id="err-mdp-register"></span>
+              </div>
+              <div class="field">
+                <label for="mdp-confirm">Confirmer le mot de passe</label>
+                <div class="input-wrap">
+                  <input type="password" id="mdp-confirm" name="confirm" placeholder="••••••••" autocomplete="new-password">
+                  <button type="button" class="eye-btn" data-target="mdp-confirm" aria-label="Afficher le mot de passe">
+                    <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field__err" id="err-mdp-confirm"></span>
+              </div>
+              <button class="btn-submit" type="submit">Créer mon compte</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

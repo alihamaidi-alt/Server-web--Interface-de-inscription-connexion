@@ -1,0 +1,369 @@
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  background: #f0eef8;
+  color: #1a1a1a;
+}
+
+/* =============================================
+   LAYOUT
+   ============================================= */
+.page {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+}
+
+/* =============================================
+   PANNEAU GAUCHE
+   ============================================= */
+.panel-l {
+  width: 40%;
+  background: #1C1B2E;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.panel-l::before {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  bottom: -100px;
+  right: -100px;
+}
+
+.panel-l::after {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(108, 86, 235, 0.12);
+  bottom: -50px;
+  right: -50px;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+  z-index: 2;
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7C6FE8;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.03em;
+}
+
+/* Contenu central */
+.panel-l__content {
+  position: relative;
+  z-index: 2;
+}
+
+.panel-l__tag {
+  display: inline-block;
+  background: rgba(124, 111, 232, 0.15);
+  color: #A99CF0;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid rgba(124, 111, 232, 0.25);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.panel-l h2 {
+  font-size: 26px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+}
+
+.panel-l p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.75;
+}
+
+/* Bouton toggle */
+.btn-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  position: relative;
+  z-index: 2;
+  margin-top: 1.8rem;
+}
+
+.btn-toggle:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn-toggle svg {
+  flex-shrink: 0;
+}
+
+/* Footer */
+.footer-txt {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.18);
+  position: relative;
+  z-index: 2;
+}
+
+/* =============================================
+   PANNEAU DROIT
+   ============================================= */
+.panel-r {
+  width: 60%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+  overflow: hidden;
+}
+
+/* Slider */
+.forms-wrap {
+  width: 100%;
+  max-width: 340px;
+  overflow: hidden;
+}
+
+.slider {
+  display: flex;
+  width: 200%;
+  transition: transform 0.46s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.form-panel {
+  width: 50%;
+  padding-right: 1rem;
+}
+
+/* =============================================
+   FORMULAIRES
+   ============================================= */
+.form-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1C1B2E;
+  margin-bottom: 3px;
+}
+
+.form-sub {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 1.6rem;
+}
+
+/* Champs */
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.9rem;
+}
+
+.field label {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"] {
+  width: 100%;
+  padding: 10px 13px;
+  border: 0.5px solid #ddd;
+  border-radius: 9px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.field input:focus {
+  border-color: #7C6FE8;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(124, 111, 232, 0.12);
+}
+
+.field input::placeholder {
+  color: #bbb;
+}
+
+/* Rangée deux colonnes */
+.fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Wrapper input + œil */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrap input {
+  padding-right: 40px;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 11px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #bbb;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+  padding: 0;
+}
+
+.eye-btn:hover {
+  color: #7C6FE8;
+}
+
+.eye-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+/* Barre de force */
+.strength {
+  height: 2px;
+  background: #eee;
+  border-radius: 10px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.strength__fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  transition: width 0.3s, background 0.3s;
+}
+
+/* Erreurs */
+.field__err {
+  font-size: 11px;
+  color: #d84848;
+  margin-top: 3px;
+  min-height: 14px;
+  display: block;
+}
+
+/* Bouton submit */
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: #1C1B2E;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 0.5rem;
+}
+
+.btn-submit:hover {
+  background: #2d2b4a;
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+.btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+  .page {
+    flex-direction: column;
+  }
+
+  .panel-l {
+    width: 100%;
+    min-height: 240px;
+    padding: 2rem 1.5rem;
+  }
+
+  .panel-l h2 {
+    font-size: 22px;
+  }
+
+  .panel-r {
+    width: 100%;
+    padding: 2rem 1.5rem;
+  }
+
+  .fields-row {
+    grid-template-columns: 1fr;
+  }
+}
