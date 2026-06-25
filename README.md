@@ -5,4 +5,4 @@ Le backend communique avec la base de données grace à des APIs qui font les op
 
 Pour utiliser l'application, il fzut configurer les informations de connexion a la base de données dans le fichier database.ts. pour ue le serveur puisse être lancé depuis le terminal à l'aide de la commande npx ts-node server.ts. 
 
-Le fichier database.ts, contient les paramètres de connexion à la base de données, crypt.ts, conyient les fonctions de chiffrement et de hachage, et server.ts, permet de démarrer le serveur Node.js.
+Le fichier database.ts, contient les paramètres de connexion à la base de données, crypt.ts, conyient les fonctions de chiffrement et de hachage, quant à server.ts, il permet de démarrer le serveur Node.js.
